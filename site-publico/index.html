@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14402f"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Delícias da Nath · Cafeteria</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<div data-tela="inicio" id="inicio">
+ <section class="hero"><b>☕ Delícias da Nath</b><h1>Café bom,<br>dias melhores</h1>
+  <p>Bem-vindo ao Delícias da Nath! Um lugar especial para compartilhar bons momentos. Garanta seu lugar e venha viver essa experiência conosco!</p>
+  <a class="btn" href="#reservar">Fazer uma reserva</a></section>
+ <div class="corpo">
+  <div class="banner"><h2>Sua mesa te espera</h2><a class="btn creme" href="#status">Consultar disponibilidade</a></div>
+  <div id="atalhos"></div>
+  <div class="titulo"><h2>Favoritos da casa</h2><a href="#cardapio">Ver cardápio</a></div>
+  <div id="destaques"></div>
+ </div>
+</div>
+
+<div data-tela="cardapio" id="cardapio">
+ <h2>Cardápio</h2><p>Uma amostra da casa. Itens e preços ilustrativos.</p>
+ <div id="categorias" class="trilho"></div><ul id="itens"></ul>
+ <a class="btn" href="#reservar">Reservar meu lugar</a>
+</div>
+
+<div data-tela="reservar" id="reservar">
+ <h2>Reserve seu lugar</h2>
+ <form id="formReserva">
+  <fieldset class="cartao"><legend>Dia</legend>
+   <div class="titulo"><button type="button" id="mesAnt" aria-label="Mês anterior">‹</button><b id="mes"></b><button type="button" id="mesProx" aria-label="Próximo mês">›</button></div>
+   <div class="semana"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
+   <div id="dias"></div><input type="hidden" id="data"></fieldset>
+  <fieldset><legend>Horário</legend><div id="horarios" class="grade"></div></fieldset>
+  <label>Quantidade de lugares<input type="number" id="quantidade" min="1" max="40" value="2" required></label>
+  <label>Nome<input id="nome" maxlength="100" autocomplete="name" required></label>
+  <label>Telefone com DDD<input id="telefone" type="tel" autocomplete="tel" required></label>
+  <button class="btn">Pedir reserva pelo WhatsApp</button>
+  <p id="comprovante" class="ok" hidden></p>
+ </form>
+ <section id="status" class="painel"><h2>Disponibilidade</h2>
+  <p>A equipe confere as vagas e responde pelo WhatsApp. A reserva só vale depois dessa confirmação.</p></section>
+</div>
+
+<div data-tela="cancelar" id="cancelar">
+ <h2>Cancelar reserva</h2>
+ <form id="formCancelar"><label>Seu nome<input id="nomeCancelar" required></label><label>Dia e horário da reserva<input id="quandoCancelar" required></label><button class="btn">Pedir cancelamento pelo WhatsApp</button></form>
+</div>
+
+<div data-tela="sobre" id="sobre">
+ <h2>Sobre nós</h2><p>O Delícias da Nath é uma cafeteria para desacelerar: café passado na hora, bolos caseiros e mesa para quem a gente gosta.</p>
+ <section id="faq"><h2>Perguntas frequentes</h2>
+  <details><summary>Posso reservar vários lugares?</summary><p>Sim. A equipe confirma se há vagas.</p></details>
+  <details><summary>Como cancelo?</summary><p>Envie o pedido na aba Cancelar.</p></details>
+  <details><summary>Como sei que a reserva valeu?</summary><p>A equipe confirma pelo WhatsApp.</p></details></section>
+ <section id="contato"><h2>Contato</h2><p>Telefone: (19) 00000-0000<br>Atendimento das 8h às 19h.</p></section>
+ <a class="btn" href="#inicio">Voltar ao início</a>
+</div>
+<footer>Delícias da Nath</footer>
+</main>
+<nav><a href="#inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>Início</span></a><a href="#cardapio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v14"/></svg><span>Cardápio</span></a><a href="#reservar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM4 10h16M8 3v5M16 3v5"/></svg><span>Reservar</span></a><a href="#cancelar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Cancelar</span></a><a href="#sobre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11v6M12 7v1M12 2a10 10 0 100 20 10 10 0 000-20"/></svg><span>Sobre</span></a></nav>
+<dialog id="detalhe"></dialog>
+<div id="aviso" role="status" hidden></div>
+<script src="app.js"></script>
+</body></html>
